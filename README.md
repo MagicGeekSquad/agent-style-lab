@@ -51,8 +51,9 @@ The Explainer Guide shapes a reply in four areas, then has the agent check the d
 ## Available styles
 
 - [Explainer Guide](skills/explainer-guide/SKILL.md) (`explainer-guide`) helps agents write updates, answers and requests for decisions in Chinese, in the tone of a colleague explaining something to you.
+- [Academic PPT and Speech Guide](skills/academic-ppt-and-speech/SKILL.md) (`academic-ppt-and-speech`) guides the planning, visual design, editable slide assembly, visual auditing and natural spoken script writing for Chinese academic presentations and defenses.
 
-Each style has its own directory under [`skills/`](skills/). The Explainer Guide is the first, and more styles will be added.
+Each style has its own directory under [`skills/`](skills/). More styles will be added over time.
 
 ## How it works
 

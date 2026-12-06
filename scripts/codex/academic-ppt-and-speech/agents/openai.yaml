@@ -1,0 +1,7 @@
+interface:
+  display_name: "学术汇报与口播讲稿指南"
+  short_description: "规划、制作与润色可编辑学术汇报幻灯片和自然得体的口播讲稿"
+  default_prompt: "按 $academic-ppt-and-speech 的要求，协助我规划和制作这份学术汇报幻灯片与口播讲稿。"
+
+policy:
+  allow_implicit_invocation: true

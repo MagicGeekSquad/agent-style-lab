@@ -47,8 +47,9 @@ Agent 做了一件耗时很长的事，已经看过不少你没见过的细节�
 ## 现有风格
 
 - [讲解者指南](skills/explainer-guide/SKILL.md)（`explainer-guide`）适合用来写进展汇报、回答问题和请用户做决定。语气像一位有礼貌的同事当面说明情况。
+- [学术汇报与口播讲稿指南](skills/academic-ppt-and-speech/SKILL.md)（`academic-ppt-and-speech`）适合用来规划、制作、巡检和润色中文学术汇报的可编辑幻灯片与配套口播讲稿。
 
-每种风格在 [`skills/`](skills/) 下都有自己的目录。讲解者指南是第一种，以后还会加入别的风格。
+每种风格在 [`skills/`](skills/) 下都有自己的目录，以后还会继续加入新的风格。
 
 ## 工作原理
 
