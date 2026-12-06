@@ -2,9 +2,9 @@
 
 # agent-style-lab
 
-### Writing skills for agents that reply in Chinese
+### Chinese writing-style skills for agents
 
-Help your agent write progress updates, answers and requests for decisions that people can understand on the first read.
+Scenario-specific writing skills that help agents explain progress clearly, prepare academic presentations and draft grounded project proposals in Chinese.
 
 [![Chinese writing](https://img.shields.io/badge/writing-Chinese-2b6cb0)](#available-styles)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -17,116 +17,104 @@ English | [简体中文](README_ZH.md)
 
 ## Why agent-style-lab?
 
-After a long task, an agent has spent hours looking at details you may never have seen. Its update can turn into a list of invented codes, clipped sentences and bold labels. You have to decipher what happened before you can tell whether it matters or whether you need to act.
+One default voice rarely fits every kind of Chinese writing an agent is asked to produce. After a long task, a progress update can turn into invented codes, clipped status fragments and bold labels. Academic slides easily turn into walls of copied paper text paired with stiff written-style speaker scripts. Project proposals often slip into describing planned work as already done or filling gaps with unsupported mechanisms and metrics.
 
-The Explainer Guide helps the agent write from your point of view. It puts the outcome first, uses terms you know and connects the facts in complete sentences. Before sending the reply, the agent checks whether you can understand it on the first read.
-
-### Before and after
-
-The [Explainer Guide](skills/explainer-guide/SKILL.md) uses this Chinese example of an agent recommending what to do with old materials.
-
-Before
-
-> D3：建议仓外受控存档，仓内保留匿名派生版
-
-In English, this reads “D3: Recommend controlled archiving outside the repository, with an anonymized derivative retained in the repository.”
-
-After
-
-> 我建议把旧材料移出仓库另外保存，仓库里只留下匿名处理过的版本
-
-In English, this reads “I suggest moving the old materials out of the repository and saving them separately, keeping only the anonymized versions in the repository.”
-
-The rewrite says what should move and what should stay. The reader can assess the recommendation without having to decode “D3.”
-
-## What the guide covers
-
-The Explainer Guide shapes a reply in four areas, then has the agent check the draft against a checklist before sending it.
-
-- **What to say**: the outcome comes first, and a question gets answered in the opening sentence. Only facts that change your understanding or decision go in; details stay in linked files. Unfinished work and numbers come with what they mean for you, and decisions come with a recommendation and its reasons.
-- **Which names to use**: codes the agent invented and terms you have never used are replaced with words you know. Ordinary-looking words that carry a special meaning in the work, such as “regression,” are spelled out as what actually happened.
-- **How to write sentences**: no status fragments like “stopped; not committed.” Subjects and connectives stay, and each sentence follows from the one before.
-- **Tone and format**: a polite colleague explaining something in person — neither clipped nor put-on casual. Anything a few connected sentences can explain is not broken into bold labels and tables.
+**agent-style-lab** splits these scenarios into focused Chinese writing-style skills. Each skill defines its audience, boundaries, common failure modes and a pre-delivery checklist so the agent can switch cleanly to the right style instead of relying on ad-hoc prompting.
 
 ## Available styles
 
-- [Explainer Guide](skills/explainer-guide/SKILL.md) (`explainer-guide`) helps agents write updates, answers and requests for decisions in Chinese, in the tone of a colleague explaining something to you.
-- [Academic PPT and Speech Guide](skills/academic-ppt-and-speech/SKILL.md) (`academic-ppt-and-speech`) guides the planning, visual design, editable slide assembly, visual auditing and natural spoken script writing for Chinese academic presentations and defenses.
+### Explainer Guide ([`explainer-guide`](skills/explainer-guide/SKILL.md))
 
-Each style has its own directory under [`skills/`](skills/). More styles will be added over time.
+For progress updates, answers, requests for decisions and short documents meant to be read right away. It helps the agent write from the reader’s perspective: put the outcome first, replace invented codes and unfamiliar jargon, connect facts in complete sentences instead of status fragments and bold labels, and review the draft against a checklist before sending.
+
+> **Before**: D3：建议仓外受控存档，仓内保留匿名派生版 *(“D3: Recommend controlled archiving outside the repository, with an anonymized derivative retained in the repository.”)*
+>
+> **After**: 我建议把旧材料移出仓库另外保存，仓库里只留下匿名处理过的版本 *(“I suggest moving the old materials out of the repository and saving them separately, keeping only the anonymized versions in the repository.”)*
+
+### Academic PPT and Speech Guide ([`academic-ppt-and-speech`](skills/academic-ppt-and-speech/SKILL.md))
+
+For planning, building, auditing and polishing editable slides (`.pptx`) and paired spoken scripts with speaker notes for Chinese thesis proposals, defenses, conference talks and research updates. It locks copy in a single source before piloting three to five representative slides, favors high-resolution paper figures, layered editable diagrams, native vector equations and zero-SVG output, keeps spoken scripts natural at defense pace, and closes every edit with readback, real-app export and page-by-page visual inspection.
+
+### Project Proposal Writing Guide ([`proposal-writing-guide`](skills/proposal-writing-guide/SKILL.md))
+
+For drafting, revising and reviewing Chinese project proposals and figure/table descriptions strictly from provided materials and official templates. It keeps completed prior work, planned tasks, expected outcomes and acceptance targets distinct, checks action subjects and comparison baselines, blocks unsupported claims, and structures reviews into critical defects, items needing verification and optional polish.
+
+> **Before**: 服务账号具备覆盖创建到停用的统一管控能力。*(“Service accounts have unified governance capabilities from creation to deactivation.”)*
+>
+> **After**: 建成后，管理平台将对服务账号从创建到停用的全流程实行统一管理。*(“Once built, the management platform will provide unified management of service accounts from creation through deactivation.”)*
+
+Each style lives in its own directory under [`skills/`](skills/). More styles will be added over time.
 
 ## How it works
 
-- [`SKILL.md`](skills/explainer-guide/SKILL.md) gives the agent the main writing principles and a checklist to use after drafting a reply.
-- [`references/`](skills/explainer-guide/references/) contains detailed guidance and examples. The agent reads the relevant file when it needs help with a specific issue, such as introducing an unfamiliar term or reporting an uncertain result.
+- `skills/<name>/SKILL.md` sets out when a style applies (and when it does not), the workflow for each task and the pre-delivery checklist.
+- `skills/<name>/references/` holds detailed rules, examples and edge cases loaded only when relevant, keeping context focused.
+- Each directory under `skills/` is pure, tool-agnostic content with no agent-specific config files, so it drops directly into any tool that supports Agent Skills.
 
 ## Installation
 
-Clone the repository and run the steps for your agent from its root directory.
+Installation is the same across all tools that support Agent Skills: clone the repository, then copy (or symlink) the style directory you want into your agent’s skills directory.
 
 ```sh
 git clone https://github.com/MagicGeekSquad/agent-style-lab.git
 cd agent-style-lab
+
+# Replace <skill-name> with explainer-guide, academic-ppt-and-speech or proposal-writing-guide
+# Replace <skills-dir> with your agent's skills directory
+mkdir -p <skills-dir>
+cp -R skills/<skill-name> <skills-dir>/
 ```
 
-### Claude Code
+Default `<skills-dir>` locations for common agents:
 
-Copy the whole skill directory into your personal skills directory.
+- **Claude Code**: `~/.claude/skills`
+- **Codex**: `~/.agents/skills` (older versions use `~/.codex/skills`)
+- **Other agents**: whichever directory your tool loads skills from
 
-```sh
-mkdir -p ~/.claude/skills
-cp -R skills/explainer-guide ~/.claude/skills/
-```
-
-### Codex
-
-Install `rsync` if it is missing, then run the installer.
-
-```sh
-sh scripts/install_codex.sh explainer-guide
-```
-
-The script copies the skill to `~/.codex/skills/explainer-guide/` by default, or to `$CODEX_HOME/skills/explainer-guide/` if you set `CODEX_HOME`. It adds the [Codex settings](scripts/codex/explainer-guide/agents/openai.yaml) for the display name and automatic use. After updating your checkout, run the same command to update the installed copy.
-
-### Other agents
-
-If your agent supports skills, copy the entire `skills/explainer-guide/` directory to the location where it looks for skills.
+To keep your installed copy synced automatically after `git pull`, replace `cp -R` with `ln -s "$(pwd)/skills/<skill-name>" "<skills-dir>/<skill-name>"`. If you copied the directory, re-run the copy command after pulling updates.
 
 ## Quick start
 
-Once installed, the agent can use the guide automatically when it needs to explain progress, answer a question or ask you to make a decision in Chinese. You can also ask for the guide by name. In Codex, for example, use this prompt.
+Once installed, an agent can pick the matching style automatically when the task fits. You can also invoke a style by name:
 
-> 按 $explainer-guide 的要求，把这件事讲给我听。
+- `按 explainer-guide 的要求，把这件事讲给我听。`
+- `按 academic-ppt-and-speech 的要求，协助我规划和制作这份学术汇报幻灯片与口播讲稿。`
+- `按 proposal-writing-guide 的要求，根据已有的试验记录，检查这段前期基础的表述。`
 
 ## FAQ
 
 <details>
-<summary>What if I already have writing requirements?</summary>
+<summary>What if I already have writing instructions or an official template?</summary>
 
-Your instructions in the conversation take priority. If you ask the agent to write in a particular format or voice, such as academic prose, it should follow the requirements for that piece.
+Your explicit instructions in the conversation, as well as any official call notice, proposal template or defense format rules, always take priority over these guides.
 
 </details>
 
 <details>
-<summary>Is the guide meant for internal notes?</summary>
+<summary>Can I install only one style, or install all of them together?</summary>
 
-The guide is for text the user will read right away. For records kept mainly for later reference, follow your project's documentation conventions.
+Each style is self-contained, so you can install any subset or all of them. Every guide defines clear scope boundaries—progress updates, academic presentations and project proposals do not overlap—so they will not fight over triggers.
+
+</details>
+
+<details>
+<summary>Are these guides meant for internal notes or working logs?</summary>
+
+No. These skills target specific deliverables or replies meant to be read right away. For internal records kept mainly for later reference, follow your project’s own documentation conventions.
 
 </details>
 
 ## Uninstall
 
-Remove the installed `explainer-guide/` directory from your agent's skills directory. For Claude Code, that is `~/.claude/skills/explainer-guide/`. For Codex, use the path in the [installation steps](#codex) that matches your `CODEX_HOME` setting.
+Remove the `<skill-name>` directory or symlink from your agent’s skills directory.
 
 ## Sources and copyright
 
-Each reference file lists its sources at the end and links to those available online. The `sources/` directory mentioned in the references contains excerpts used to check quotations. It is kept out of the repository while permission to redistribute some of that material remains unconfirmed.
-
-Quotations in the guide are brief and attributed. Their copyright remains with the original authors. Some examples come from real conversations with agents, with project names and details about how the agents were used removed.
+Each reference file in the Explainer Guide lists its sources at the end with links where available online. The `sources/` directory mentioned there holds excerpts used locally to verify quotations and is kept out of the repository while reprint permission for some material remains unconfirmed. Quotations are brief and attributed to their original authors, and conversation examples have project names and environment details removed. Other styles rely on anonymized experience and constructed examples.
 
 ## Feedback and contributions
 
-If you find a passage that is hard to follow or have an idea for another writing style, you can [open an issue](https://github.com/MagicGeekSquad/agent-style-lab/issues).
+If you find a passage that is hard to follow, catch an over-correction or want to suggest another Chinese writing style, please [open an issue](https://github.com/MagicGeekSquad/agent-style-lab/issues).
 
 ## License
 
